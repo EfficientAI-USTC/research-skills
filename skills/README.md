@@ -1,55 +1,41 @@
-# Skills
+# 技能目录
 
-本目录用于存放实验室共用的 Codex 科研技能。四个科研方向保留为预留目录。
+每个技能占用一个独立目录。点击技能名称查看执行步骤、配套资源及使用示例。
 
-## 技能维护工具
-
-| 技能 | 用途 |
-| --- | --- |
-| [research-skill-creator](research-skill-creator/SKILL.md) | 创建或更新技能包，设计试用请求，根据反馈迭代并同步目录 |
-
-## 科研技能
-
-| 技能 | 所属方向 | 用途 | 状态 | 维护者 |
+| 技能 | 建议提供的输入 | 主要交付物 | 试用状态 | 维护者 |
 | --- | --- | --- | --- | --- |
-| [paper-reading](paper-reading/SKILL.md) | 文献调研 | 阅读、翻译并归档论文，生成中文 Markdown、HTML、分节笔记和论文卡 | 初版可试用 | Hongyu Zhang |
-| [paper-rebuttal](paper-rebuttal/SKILL.md) | 论文写作 | 一轮生成或修改 rebuttal 与给 AC 的说明，包含输入模板和完整示例 | 初版可试用，待独立新论文验证 | Hongyu Zhang |
-| [research-problem-discovery](research-problem-discovery/SKILL.md) | 研究构思 | 从具体困难和文献演进中发现、界定研究问题，形成问题契约 | 初版可试用，待实际任务验证 | Hongyu Zhang |
-| [research-mechanism-diagnosis](research-mechanism-diagnosis/SKILL.md) | 研究构思 | 建立候选机制、区分性预测与诊断路径，定位可干预位置 | 初版可试用，待实际任务验证 | Hongyu Zhang |
-| [research-method-ideation](research-method-ideation/SKILL.md) | 研究构思 | 从问题与候选机制构思方法，说明关键操作、近邻差异与最小验证 | 初版可试用，待实际任务验证 | Hongyu Zhang |
+| [paper-reading](paper-reading/SKILL.md) | 本地 PDF 或 arXiv 链接，可指定仅速览、问答或翻译某节 | 完整模式交付主文中文 Markdown 和 HTML、分节笔记、五段式论文卡及原文归档 | 初版可试用 | Hongyu Zhang |
+| [research-problem-discovery](research-problem-discovery/SKILL.md) | 具体失败、现实需求、反常现象或相关文献 | 问题契约，说明研究问题、适用范围与待解之处 | 初版可试用，待实际任务验证 | Hongyu Zhang |
+| [research-mechanism-diagnosis](research-mechanism-diagnosis/SKILL.md) | 已界定的问题、失败实例及已有观察 | 候选机制、可区分它们的预测、诊断路径和可干预点 | 初版可试用，待实际任务验证 | Hongyu Zhang |
+| [research-method-ideation](research-method-ideation/SKILL.md) | 已界定的问题、候选机制、相关方法和约束 | 方法路线、关键操作、与相近方法的差异及最小验证方案 | 初版可试用，待实际任务验证 | Hongyu Zhang |
+| [paper-rebuttal](paper-rebuttal/SKILL.md) | 论文材料、审稿意见、已有实验结果及语言和篇幅限制 | 可直接使用的逐点回复或给领域主席（AC）的说明 | 初版可试用，待独立新论文验证 | Hongyu Zhang |
+| [research-skill-creator](research-skill-creator/SKILL.md) | 待整理的工作流、已有技能或试用反馈 | 新建或改进的技能包、试用安排及目录更新 | 0.1.0 | — |
+
+论文阅读的提取和渲染脚本使用 Python 3.11+。在项目虚拟环境中按技能说明安装其依赖。研究构思的三个技能各自提供示例，可独立调用，也可依次传递问题定义和诊断结果。[论文阅读依赖](paper-reading/scripts/requirements.txt) · [问题发现示例](research-problem-discovery/references/examples.md) · [机制诊断示例](research-mechanism-diagnosis/references/examples.md) · [方法构思示例](research-method-ideation/references/examples.md)
 
 ## 预留目录
 
-| 目录 | 方向 |
+以下目录目前仅含 `.gitkeep`。加入技能后可删除占位文件。
+
+| 目录 | 预留用途 |
 | --- | --- |
-| [`research-survey/`](research-survey/) | 文献调研 |
-| [`research-ideation/`](research-ideation/) | 研究构思 |
-| [`paper-writing/`](paper-writing/) | 论文写作 |
-| [`paper-review/`](paper-review/) | 以审稿人视角评审本实验室自己的稿件 |
-
-目录内的 `.gitkeep` 用于保留空目录；加入技能文件后可删除。
-
-## 扁平组织
-
-每个技能直接位于 `skills/<skill-name>/`，各技能平级维护。四个预留目录是未来技能的独立位置。后续新增更细分的技能时，同样直接放在 `skills/` 下，并在根 README 中关联所属方向。
-
-一个技能只保留一份。涉及多个科研环节时，在描述中说明其适用场景。
+| [research-survey/](research-survey/) | 围绕研究主题开展系统文献综述 |
+| [research-ideation/](research-ideation/) | 串联多个研究构思环节 |
+| [paper-writing/](paper-writing/) | 组织论文结构、撰写和修改稿件 |
+| [paper-review/](paper-review/) | 投稿前以审稿人视角评审本实验室稿件 |
 
 ## 单个技能的结构
 
-以下为结构约定，按实际需要添加资源：
+后续新增技能也直接放在 `skills/<skill-name>/` 下。资源随技能一同维护和分发。
 
 ```text
 <skill-name>/
 ├── SKILL.md          # 技能入口
-├── references/       # 可选：按需读取的参考资料
-├── scripts/          # 可选：辅助脚本
-└── assets/           # 可选：模板及输出资源
+├── references/       # 可选参考资料
+├── scripts/          # 可选辅助脚本及相应依赖
+└── assets/           # 可选模板及输出资源
 ```
 
-- `SKILL.md` 的 YAML 头部包含 `name` 和 `description`；名称与目录名一致，描述说明用途和触发场景。
-- 正文围绕任务所需输入、工作流和输出组织。
-- 资源放在技能自己的目录内，使用相对路径；需要外部工具或依赖时，在技能中说明。
-- 分发与安装以整个技能目录为单位。
-
-新增技能的协作约定见 [CONTRIBUTING.md](../CONTRIBUTING.md)。
+- `SKILL.md` 的 YAML 头部包含 `name` 和 `description`。名称与目录名一致，描述说明用途和触发场景。
+- 正文围绕任务所需输入、工作流和交付物组织，通过相对路径引用技能内资源。
+- 新增或更新技能时同步本页和仓库首页，并在 PR 中说明改动。 [贡献指南](../CONTRIBUTING.md)
